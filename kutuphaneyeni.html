@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kutuphane Sistemi</title>
+</head>
+
+<body bgcolor="#3366FF" text="white">
+
+<center>
+<h1><font color="yellow">OKÜ KÜTÜPHANE SİSTEMİ</font></h1>
+</center>
+
+<center>
+<h2>
+<a href="https://www.osmaniye.edu.tr/kutuphane" target="_blank" style="color:#FF0000; background:yellow; padding:10px; font-size:25px; text-decoration:none;">
+RESMİ KÜTÜPHANE SİTESİ
+</a>
+</h2>
+</center>
+
+<hr color="red" size="6">
+
+<center>
+<h2>KİTAP LİSTESİ</h2>
+</center>
+
+<table border="5" width="80%" align="center" bgcolor="#003366">
+  <tr bgcolor="yellow" height="50">
+    <th><font color="black">Kitap Adı</font></th>
+    <th><font color="black">Yazar</font></th>
+    <th><font color="black">Yayınevi</font></th>
+    <th><font color="black">Raf No</font></th>
+    <th><font color="black">İşlem</font></th>
+  </tr>
+
+  <tr height="60" align="center">
+    <td bgcolor="#00FF99">1984</td>
+    <td>George Orwell</td>
+    <td>Can Yayınları</td>
+    <td>A-12</td>
+    <td>
+      <input type="button" value="GÜNCELLE" onclick="guncelle(this)" style="background:green; color:white;">
+      <input type="button" value="SİL" onclick="this.parentNode.parentNode.remove(); sayac()" style="background:red; color:white;">
+    </td>
+  </tr>
+
+  <tr height="60" align="center">
+    <td bgcolor="#FF99CC">Suç ve Ceza</td>
+    <td>Dostoyevski</td>
+    <td>İş Bankası</td>
+    <td>B-08</td>
+    <td>
+      <input type="button" value="GÜNCELLE" onclick="guncelle(this)" style="background:green; color:white;">
+      <input type="button" value="SİL" onclick="this.parentNode.parentNode.remove(); sayac()" style="background:red; color:white;">
+    </td>
+  </tr>
+
+  <tr height="60" align="center">
+    <td bgcolor="#99FF99">Küçük Prens</td>
+    <td>Antoine de Saint-Exupéry</td>
+    <td>Mavibulut</td>
+    <td>Ç-03</td>
+    <td>
+      <input type="button" value="GÜNCELLE" onclick="guncelle(this)" style="background:green; color:white;">
+      <input type="button" value="SİL" onclick="this.parentNode.parentNode.remove(); sayac()" style="background:red; color:white;">
+    </td>
+  </tr>
+
+</table>
+
+<br><br>
+
+<center>
+<input type="text" id="yeniad" size="15" placeholder="Kitap adı">
+<input type="text" id="yeniyazar" size="15" placeholder="Yazar">
+<input type="text" id="yeniyayin" size="15" placeholder="Yayınevi">
+<input type="text" id="yeniraf" size="10" placeholder="Raf">
+<input type="button" value="YENİ KİTAP EKLE" onclick="ekle()" style="background:orange; font-weight:bold;">
+</center>
+
+<br><br>
+
+<center>
+<h2>Toplam Kitap Sayısı: <span id="toplamsayi">3</span></h2>
+</center>
+
+<hr color="red" size="6">
+<center><font size="4">Osmaniye Korkut Ata Üniversitesi - Yönetim Bilişim Sistemleri - AYNUR METEÖZ </font></center>
+
+<script>
+function ekle() {
+  var ad = document.getElementById("yeniad").value;
+  var yazar = document.getElementById("yeniyazar").value;
+  var yayin = document.getElementById("yeniyayin").value;
+  var raf = document.getElementById("yeniraf").value;
+
+  if(ad == "" || yazar == "") { alert("Kitap adı ve yazar boş olamaz!"); return; }
+
+  var tablo = document.getElementsByTagName("table")[0];
+  var yeniSatir = tablo.insertRow(-1);
+  yeniSatir.height = "60";
+  yeniSatir.align = "center";
+
+  var h1 = yeniSatir.insertCell(0);
+  var h2 = yeniSatir.insertCell(1);
+  var h3 = yeniSatir.insertCell(2);
+  var h4 = yeniSatir.insertCell(3);
+  var h5 = yeniSatir.insertCell(4);
+
+  h1.innerHTML = ad;
+  h1.bgColor = "#" + Math.floor(Math.random()*16777215).toString(16);
+  h2.innerHTML = yazar;
+  h3.innerHTML = yayin || "Yok";
+  h4.innerHTML = raf || "Yok";
+  h5.innerHTML = '<input type="button" value="GÜNCELLE" onclick="guncelle(this)" style="background:green; color:white;"> <input type="button" value="SİL" onclick="this.parentNode.parentNode.remove(); sayac()" style="background:red; color:white;">';
+
+  document.getElementById("yeniad").value = "";
+  document.getElementById("yeniyazar").value = "";
+  document.getElementById("yeniyayin").value = "";
+  document.getElementById("yeniraf").value = "";
+
+  sayac();
+}
+
+function sayac() {
+  var satirSayisi = document.getElementsByTagName("tr").length - 1;
+  document.getElementById("toplamsayi").innerText = satirSayisi;
+}
+
+function guncelle(buton) {
+  var satir = buton.parentNode.parentNode;
+  var yeniAd = prompt("Yeni kitap adı:", satir.cells[0].innerText);
+  if(yeniAd) satir.cells[0].innerText = yeniAd;
+}
+</script>
+
+</body>
+</html>
